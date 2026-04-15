@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teaching in Dignitary and Protective Medicine</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.9; color:#111; overflow-x:hidden; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3.0rem; background:#ffffff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; }
+.rise-shell__title { font-size:2.4rem; font-weight:600; }
+.rise-shell__meta { font-size:1.5rem; color:#666; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:6.0rem 0; }
+.rise-page { width:100%; max-width:100rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-xs:1.6rem; --space-sm:2.4rem; --space-md:3.6rem; --space-lg:6.0rem; --space-xl:8.4rem; --space-xxl:11.2rem; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#ffffff; border-radius:0.8rem; }
+.rise-block h2 { font-size:2.6rem; margin-bottom:var(--space-sm); line-height:1.3; }
+.rise-block h3 { font-size:2rem; margin-top:var(--space-sm); margin-bottom:1.2rem; }
+.rise-block p { margin-bottom:var(--space-sm); }
+
+.cover-screen {
+  position: fixed; inset: 0; background: #ffffff; z-index: 5000;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 2rem; transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.cover-screen.hidden { opacity: 0; visibility: hidden; }
+.cover-title { font-size: 3.2rem; font-weight: 700; margin-bottom: 3rem; max-width: 80rem; }
+.cover-btn {
+  padding: 1.2rem 2.4rem; font-size: 1.8rem; border-radius: 0.6rem; border: none;
+  background: #007CFF; color: #fff; cursor: pointer; font-weight: 600; transition: background 0.2s ease;
+}
+.cover-btn:hover { background: #0066d1; }
+
+.callout { border-left:0.6rem solid #007CFF; padding:1.6rem 2rem; background:#f4f9ff; border-radius:0.4rem; margin-bottom:var(--space-sm); }
+.callout2 {
+  text-align: center; font-size: 2.2rem; line-height: 1.6; color: #1a1a1a;
+  max-width: 70rem; margin: 4rem auto; padding: 2rem 1rem; position: relative;
+}
+.callout2::before {
+  content: ""; width: 6rem; height: 0.3rem; background: #006644; border-radius: 1rem;
+  display: block; margin: 0 auto 2rem auto;
+}
+
+.flashcards { display:grid; grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr)); gap:var(--space-sm); }
+.flashcard {
+  position:relative; min-height:18rem; cursor:pointer; border-radius:0.8rem; background:#f5f5f5;
+  display:flex; align-items:center; justify-content:center; text-align:center; transition:transform .3s;
+  font-size:1.8rem; font-weight:500; padding:1.6rem;
+}
+.flashcard .back { display:none; font-weight:400; }
+.flashcard.show .front { display:none; }
+.flashcard.show .back { display:flex; }
+
+.accordion { border:1px solid #ddd; border-radius:0.8rem; overflow-x:hidden; }
+.accordion-item + .accordion-item { border-top:1px solid #ddd; }
+.accordion-header { background:#f7f7f7; padding:1.6rem; cursor:pointer; font-size:1.8rem; font-weight:600; }
+.accordion-content { display:none; padding:1.6rem; background:#ffffff; }
+.accordion-item.open .accordion-content { display:block; }
+
+.circle-list li { display:flex; align-items:flex-start; margin-bottom:1.4rem; }
+.circle-num {
+  width:3.2rem; height:3.2rem; border-radius:50%; background:#007CFF; display:flex; align-items:center;
+  justify-content:center; color:#fff; font-weight:600; margin-right:1rem; flex:0 0 3.2rem;
+}
+
+.card-sequence { position: relative; margin: 4rem auto; width: 100%; max-width: 80rem; }
+.card-sequence::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 100%;
+  background: #dcdcdc; transform: translateX(-50%); z-index: 0;
+}
+.sequence-card {
+  position: relative; background: #fff; border-radius: 0.8rem; padding: 2.4rem 3rem; margin: 4rem 0;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08); border-left: 0.4rem solid #0b6b3a; z-index: 2;
+}
+.sequence-card h4 { margin: 0 0 0.8rem; font-size: 1.8rem; font-weight: 700; }
+.sequence-card .sequence-date { color: #0b6b3a; font-weight: 700; font-size: 1.6rem; margin-bottom: 0.6rem; }
+
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:1.6rem; }
+.tab-btn { padding:0.8rem 1.6rem; border-radius:0.7rem; border:1px solid #d0d0d0; background:#fff; cursor:pointer; font-size:1.6rem; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; }
+.tab-content { display:none; margin-top:1.6rem; }
+.tab-content.active { display:block; }
+
+.two-col {
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+  gap: 2.4rem; margin-top: 2rem;
+}
+.mini-card {
+  border: 1px solid #e5e5e5; border-radius: 0.8rem; padding: 2rem; background:#fafafa;
+}
+.mini-card h4 { margin:0 0 1rem; font-size:1.8rem; }
+.mini-card ul { margin:0; padding-left:2rem; }
+.mini-card li { margin-bottom:0.8rem; }
+
+@media (max-width: 700px) {
+  .card-sequence::before { left: 2rem; }
+  .sequence-card { margin-left: 3rem; }
+}
+</style>
+</head>
+<body>
+
+<svg style="position:fixed; z-index:0; top:0; right:0; width:60%; opacity:0.15; pointer-events:none;" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
+</svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Teaching in Dignitary and Protective Medicine</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
+
+<div class="rise-shell">
+<header class="rise-shell__header">
+  <div class="rise-shell__title">Teaching in Dignitary and Protective Medicine</div>
+  <div class="rise-shell__meta">10–12 min</div>
+</header>
+
+<main class="rise-shell__body">
+<div class="rise-page">
+
+<section class="rise-block">
+  <h2>Lesson Outline</h2>
+  <ul class="circle-list" style="padding-left:0; list-style:none; margin-top:2rem;">
+    <li><div class="circle-num">1</div><span>What protective medicine instruction needs to foreground</span></li>
+    <li><div class="circle-num">2</div><span>Instructional emphasis in this pathway</span></li>
+    <li><div class="circle-num">3</div><span>Effective learning activities</span></li>
+    <li><div class="circle-num">4</div><span>What strong work demonstrates</span></li>
+    <li><div class="circle-num">5</div><span>How a course element can be analyzed</span></li>
+    <li><div class="circle-num">6</div><span>Questions faculty can bring back to their own teaching</span></li>
+  </ul>
+</section>
+
+<section class="rise-block">
+  <h2>What Protective Medicine Instruction Needs to Foreground</h2>
+  <p>
+    Teaching in dignitary and protective medicine requires more than reviewing emergency protocols or clinical response algorithms. It asks learners to integrate medical planning with movement, threat awareness, access constraints, and coordination with security personnel in environments where delay or miscommunication can have immediate consequences. That makes this pathway distinct from standard acute care instruction.
+  </p>
+
+  <div class="callout">
+    The instructional center of gravity is medical readiness inside a protective operation, not isolated treatment knowledge.
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>What this field tends to foreground</h4>
+      <ul>
+        <li>Advance planning in high-risk and mobile environments</li>
+        <li>Risk mitigation before a medical event occurs</li>
+        <li>Coordination between clinical and security functions</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>What that means for course design</h4>
+      <ul>
+        <li>Use scenarios where location, timing, and movement matter</li>
+        <li>Make protective constraints part of the clinical analysis</li>
+        <li>Evaluate whether plans remain workable under pressure and mobility</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Instructional Emphasis</h2>
+  <p>
+    In this pathway, effective instruction keeps attention on the forms of reasoning that are easy to omit in ordinary medical teaching: anticipatory planning, coordination with protective teams, and response decisions shaped by environment and exposure. The most useful course elements make those operational realities visible.
+  </p>
+
+  <div class="rise-tabs">
+    <button class="tab-btn active" data-group="protect" data-target="protect1">Planning</button>
+    <button class="tab-btn" data-group="protect" data-target="protect2">Coordination</button>
+    <button class="tab-btn" data-group="protect" data-target="protect3">Response</button>
+  </div>
+
+  <div class="tab-content active" id="protect1" data-group="protect">
+    <h3>Planning should account for movement and exposure</h3>
+    <p>
+      Strong instruction in this area does not stop at identifying likely medical risks. It asks whether learners can plan around travel, venue conditions, evacuation routes, communication limits, local medical capability, and the realities of keeping a protected individual moving safely.
+    </p>
+    <div class="callout">In protective medicine, a sound plan is spatial, operational, and medical at the same time.</div>
+  </div>
+
+  <div class="tab-content" id="protect2" data-group="protect">
+    <h3>Coordination with security should be explicit</h3>
+    <p>
+      Dignitary care often depends on close interaction with security teams whose priorities are not identical to clinical priorities. Faculty may wish to examine whether courses make role clarity, communication, and decision timing visible rather than assuming collaboration will happen smoothly.
+    </p>
+    <ul>
+      <li>Who controls movement in the moment</li>
+      <li>How medical concerns are communicated during operations</li>
+      <li>Where clinical and protective priorities may conflict</li>
+    </ul>
+  </div>
+
+  <div class="tab-content" id="protect3" data-group="protect">
+    <h3>Response should remain tied to the operational setting</h3>
+    <p>
+      Medical response in this pathway is rarely separated from the environment in which it occurs. Teaching benefits from examining access, extraction, transport, crowd conditions, exposure risk, and continuity of protection as part of the response itself rather than as secondary logistics.
+    </p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Effective Learning Activities</h2>
+  <p>
+    The most useful activities in this specialty resemble the work practitioners actually do: assess operational risk, build medical support plans, coordinate with security counterparts, and respond within mobile or constrained environments. Generic case discussions do not surface that work very well.
+  </p>
+
+  <div class="accordion">
+    <div class="accordion-item open">
+      <div class="accordion-header">Protective medical advance plan</div>
+      <div class="accordion-content">
+        <p>
+          Learners review a travel or event scenario and prepare a medical support plan that accounts for threat environment, route structure, venue risk, local care access, equipment, and communication procedures. The value of the task lies in whether the learner can think ahead operationally, not just identify medical supplies.
+        </p>
+        <p><strong>Example course element:</strong> “Review a multi-stop travel itinerary for a high-profile individual in an unfamiliar city. Examine what medical contingencies must be planned, what local resources should be verified, and how movement affects readiness.”</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Clinical-security coordination analysis</div>
+      <div class="accordion-content">
+        <p>
+          Learners analyze a scenario in which a medical concern arises during a protective operation and identify how communication and authority should function between the medical professional and the security team. This keeps the focus on operational clarity rather than generic statements about teamwork.
+        </p>
+        <p><strong>Example course element:</strong> “Analyze an event in which a protected principal develops symptoms during a crowded public appearance. Consider what information must be communicated, who determines movement, and how care is balanced with protective posture.”</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Rapid response decision review</div>
+      <div class="accordion-content">
+        <p>
+          Learners review a time-sensitive medical event in a high-risk or mobile environment and determine what immediate actions are justified. The task becomes more useful when it asks for sequencing, extraction thinking, and realistic response under constraint rather than ideal treatment in an unconstrained setting.
+        </p>
+        <p><strong>Example course element:</strong> “Examine a scenario involving sudden clinical deterioration during motorcade movement. Reflect on what actions should occur first, when transport becomes necessary, and how the operational setting changes the response.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>What Strong Work Demonstrates</h2>
+  <p>
+    Evaluation in this pathway benefits from focusing on observable operational judgment. The question is not whether a learner sounds calm or prepared in the abstract, but whether the submitted work shows coordinated planning, situational awareness, and medically sound decisions that fit protective realities.
+  </p>
+
+  <div class="flashcards">
+    <div class="flashcard">
+      <div class="front">Click to reveal 1</div>
+      <div class="back">A strong submission shows that medical planning has been adapted to movement, environment, and exposure rather than copied from a static care setting.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 2</div>
+      <div class="back">A strong submission makes the relationship between medical and security roles explicit and shows how communication supports joint action.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 3</div>
+      <div class="back">A strong submission identifies risk reduction measures that can occur before a crisis rather than treating response as the only phase that matters.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 4</div>
+      <div class="back">A strong submission shows that rapid response decisions remain clinically defensible while accounting for safety, mobility, and extraction constraints.</div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>How a Course Element Can Be Analyzed</h2>
+  <div class="callout2">
+    A useful course element in this pathway makes learners integrate clinical judgment with protection, movement, and risk management at the same time.
+  </div>
+
+  <div class="card-sequence">
+    <div class="sequence-card">
+      <div class="sequence-date">Sample element</div>
+      <h4>High-risk event medical support scenario</h4>
+      <p>
+        A course presents a public event involving a protected principal, dense crowd conditions, limited access points, and a compressed movement schedule. Learners are asked to submit a structured support and response plan.
+      </p>
+    </div>
+
+    <div class="sequence-card">
+      <div class="sequence-date">What to notice</div>
+      <h4>Where the instructional value sits</h4>
+      <p>
+        The scenario becomes more instructionally useful when the response requires the learner to connect venue assessment, communication protocols, contingency planning, and medical readiness rather than discussing clinical care in the abstract.
+      </p>
+    </div>
+
+    <div class="sequence-card">
+      <div class="sequence-date">What the evaluation can attend to</div>
+      <h4>Observable evidence in the submission</h4>
+      <p>
+        Faculty can look for whether the learner organizes the operation coherently, identifies key risks before the event, anticipates coordination points with security, and makes response decisions that fit the realities of a protective environment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Questions Faculty Can Bring Back to Their Own Teaching</h2>
+  <p>
+    This pathway is especially sensitive to whether the course actually reveals the kind of planning and coordination it aims to teach. These questions are meant to support reflection on course elements as they already exist.
+  </p>
+  <ul>
+    <li>Does the activity require operational planning, or only discussion of medical response after something goes wrong?</li>
+    <li>Is coordination with security visible in the learner’s output, or treated as assumed background?</li>
+    <li>Does the evaluation attend to movement, access, and environment, not just clinical correctness?</li>
+    <li>Does the course element show how risk mitigation, response, and continuity of protection fit together?</li>
+  </ul>
+  <div class="callout">
+    The stronger module does not merely mention high-risk care. It gives high-risk conditions somewhere to shape the learner’s decisions.
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+document.querySelectorAll('.flashcard').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('show');
+  });
+});
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+const cover = document.getElementById('cover');
+const beginBtn = document.getElementById('coverBegin');
+beginBtn.addEventListener('click', () => {
+  cover.classList.add('hidden');
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  if (!group || !targetId) return;
+  const block = btn.closest('.rise-block') || document;
+  const allButtons = block.querySelectorAll('.tab-btn[data-group="' + group + '"]');
+  const allContents = block.querySelectorAll('.tab-content[data-group="' + group + '"]');
+  allButtons.forEach(b => b.classList.remove('active'));
+  allContents.forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) {
+    target.classList.add('active');
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
+});
+</script>
+
+</body>
+</html>
